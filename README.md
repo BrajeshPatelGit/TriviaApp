@@ -1,1 +1,3 @@
-created in GitHub brouser
+# TriviaApp
+
+created in GitHub browser
