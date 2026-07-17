@@ -1,0 +1,14 @@
+version: 0.2
+
+phases:
+  pre-build:
+    commands:
+      - echo "+++++++++++++++++++++++++++login+++++++++++++++++++++++"
+      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 229209687346.dkr.ecr.ap-south-1.amazonaws.com
+  build:
+    commands:
+      - echo "+++++++++++++++++++++++++++login done and bulding started +++++++++++++++++++++++"
+      - docker build -t trivia-back .
+      - docker tag trivia-back:latest 229209687346.dkr.ecr.ap-south-1.amazonaws.com/trivia-back:latest
+      - docker push 229209687346.dkr.ecr.ap-south-1.amazonaws.com/trivia-back:latest
+      - echo "=======================all done========================"
